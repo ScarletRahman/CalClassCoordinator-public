@@ -24,11 +24,14 @@ concurrency:
 
 jobs:
   refresh:
+    # Only the private working repo refreshes data. The public snapshot copy cannot open pull
+    # requests from Actions and is never meant to change on its own.
+    if: github.repository == 'ScarletRahman/CalClassCoordinator'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev,ml]"
