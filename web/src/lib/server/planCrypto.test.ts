@@ -65,7 +65,7 @@ describe("plan encryption", () => {
     upsertPlan(id, '{"version":1,"majorIds":["ds"]}');
     const raw = getDb().prepare("SELECT state_json FROM plans WHERE user_id = ?").get(id) as { state_json: string };
     expect(isEncrypted(raw.state_json)).toBe(true);
-    expect(raw.state_json).not.toContain("ds");
+    expect(raw.state_json).not.toContain("majorIds");
     expect(JSON.parse(getPlan(id)!.state_json).majorIds).toEqual(["ds"]);
   });
 });
